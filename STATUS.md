@@ -15,3 +15,4 @@
 2026-10-28 - P4 README rewritten (full version) and pushed. Bug journal entries 003-007 written and committed. Hotspot password rotated after the old one was found in public commit 0db07a2.
 2026-10-28 - Discussion: Li-ion 3S pack and buck converter (not needed for bench gateway, relevant for PCB); village trip from 2026-11-01; JLCPCB order plan under consideration; Nucleo arrived; startup code and linker script introduced in discussion, to be taught from scratch next time.
 2026-10-28 - Open: PCB order decision (due 2026-10-29), commit gateway_sf2 with placeholders, P4 resume bullet, divider values, seconds-to-flush, disconnected: count, garbage characters, lastError=-9, zero-point shift.
+2026-11-19 - LinkedIn: About, skills, 3 projects with repo links and screenshots done. P4 README GPIO26 row corrected and pushed. Open: divider swap and measurement, P2 numbers, connections (5/day from 2026-11-20).
