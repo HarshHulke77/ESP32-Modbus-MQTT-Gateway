@@ -26,7 +26,7 @@ The gateway runs a single poll loop, about one reading per second (1 s delay plu
 
 | Gateway pin | Connects to |
 |---|---|
-| GPIO26 | MAX485 RO, through a voltage divider (values: [FILL]) |
+| GPIO26 | MAX485 RO, through a divider: 10 kΩ top, 22 kΩ to GND as built (3.44 V calculated at 5 V, above the 3.3 V pin limit). Being replaced with 10 kΩ / 15 kΩ (3.0 V calculated). Neither measured yet. |
 | GPIO27 | MAX485 DI |
 | GPIO4 | MAX485 DE and RE tied together (HIGH = transmit) |
 
