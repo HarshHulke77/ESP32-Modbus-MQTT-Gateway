@@ -18,3 +18,4 @@
 2026-11-19 - LinkedIn: About, skills, 3 projects with repo links and screenshots done. P4 README GPIO26 row corrected and pushed. Open: divider swap and measurement, P2 numbers, connections (5/day from 2026-11-20).
 2026-11-27 - Startup code restart, piece 1 taught, same-session pass only, not gated. Exam 2026-11-28. Open: cold retest 2026-11-29, then piece 2 (.data)
 2026-11-28 - Startup code piece 1 cold-gated (concept only, after one correction). Piece 2 (.data copied from flash into RAM by Reset_Handler) taught, same-session pass only. Final exam 2026-12-01. Open: cold retest of pieces 1 and 2 on 2026-11-30, then .bss.
+2026-11-29 – Startup code cold retest: pieces 1 and 2 both concept-gated (piece 1 after one SP/"copied into" correction, piece 2 passed first try). Open: .bss (why int log[1000]; takes no flash) after the 2026-12-01 exam, then Reset_Handler to main(), then linker script.
