@@ -22,3 +22,4 @@
 2026-12-06 - Startup code piece 2 +7d re-gate PASS (gap closed: 5 sits in flash because RAM is volatile). Piece 1 page not cold, retry 2026-12-07. Piece 3 cold question open.
 2026-12-06 - P2 analog chain rebuilt (10k/22k measured 9.90k/21.7k). Zero node 1.726 V on the multimeter vs ~1774 mV on the ESP32 (48 mV gap). Noise sd about 10.5 mV (4×500). Sensitivity unvalidated at 0.13 A (drift 7 mV > signal), retry at 0.5 A or more on 2026-12-07.
 2026-12-06 - P2 closed on the default: noise measured (sd about 10.5 mV, 4×500), sensitivity unvalidated (load limited to 0.3 A). Resume gets the noise figure only. Open: P4 divider swap, README line, P3 whiteboard re-gate, hosting decision.
+2026-12-06 - Resume (one page, P2 added) accepted. Resume interrogation scheduled 2026-12-13 (lines 1 to 5), remaining lines 2026-12-20.
