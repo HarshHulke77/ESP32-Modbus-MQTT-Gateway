@@ -24,3 +24,5 @@
 2026-12-06 - P2 closed on the default: noise measured (sd about 10.5 mV, 4×500), sensitivity unvalidated (load limited to 0.3 A). Resume gets the noise figure only. Open: P4 divider swap, README line, P3 whiteboard re-gate, hosting decision.
 2026-12-06 - Resume (one page, P2 added) accepted. Resume interrogation scheduled 2026-12-13 (lines 1 to 5), remaining lines 2026-12-20.
 2026-12-07 - P3 re-gate not passed (page written after README read). Gap closed: 6 readings arrive in a 627.6 ms stall at 10 Hz, so a 4-slot queue overflows and 10 holds. Cold retry 2026-12-09.
+2026-12-07 - KiCad P4: J1/J2 pin order verified against real ESP32, all parts placed (25.4 mm and 40.64 mm spacings), 1:1 PDF exported. Open: ruler check of both spacings, print by 2026-12-20, paper plug-in test, DRC.
+2026-12-07 - Startup code piece 1 cold retry PASS. Hosting NO. P3 re-gate not passed (cold retry 2026-12-09), revision notes made. KiCad P4: parts placed, ruler check of 25.4 mm and 40.64 mm spacings OK (about 0.5 mm resolution), PDF exported. Open: print by 2026-12-20, paper plug-in test, DRC, power-stage decision by 2027-01-31.
