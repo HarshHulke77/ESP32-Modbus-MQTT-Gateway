@@ -2,7 +2,7 @@
 
 P4: Modbus RTU master gateway on ESP32 + MAX485. Polls a Modbus RTU slave over RS-485 and publishes each reading to an MQTT broker at QoS 1. If the broker or WiFi is unreachable, readings are buffered in flash and sent in order on reconnect.
 
-Status (2026-10-28): firmware and fault tests done. Custom PCB not started. See `STATUS.md` for the session log and `docs/bench-log.md` for problems hit and fixes.
+Status (2026-12-08): firmware and fault tests done (2026-10-28). Custom PCB: RS-485 schematic and part placement done in KiCad, not yet printed, DRC-checked or ordered. See `STATUS.md` for the session log and `docs/bench-log.md` for problems hit and fixes.
 
 ## Architecture
 
@@ -26,7 +26,7 @@ The gateway runs a single poll loop, about one reading per second (1 s delay plu
 
 | Gateway pin | Connects to |
 |---|---|
-| GPIO26 | MAX485 RO, through a divider: 10 kΩ top, 22 kΩ to GND as built (3.44 V calculated at 5 V, above the 3.3 V pin limit). Being replaced with 10 kΩ / 15 kΩ (3.0 V calculated). Neither measured yet. |
+| GPIO26 | MAX485 RO, through a divider: 9.80 kΩ top, 14.1 kΩ to GND (a 9.72 kΩ and a 4.41 kΩ resistor in series, because I had no 15 kΩ). Measured 2.90 V at GPIO26 with RO idle high and the 5 V pin at 5.1 V, multimeter on the 20 V DC range. Idle reading only, not measured during polling. Replaces an earlier 10 kΩ / 22 kΩ divider that put 3.44 V (calculated) on the pin. |
 | GPIO27 | MAX485 DI |
 | GPIO4 | MAX485 DE and RE tied together (HIGH = transmit) |
 
