@@ -129,5 +129,26 @@ These do not get a root cause until they are measured.
 
 ---
 
-## 008 — <next entry>
+## 008 — Sequence numbers repeated after reset (`9301–9308` duplicated)
 
+2026-12-09 · Project 4, Modbus-MQTT gateway · Sequence persistence & boot logic
+
+**Prior belief (overturned)** A reset never produces duplicates.
+
+**Symptom** When I checked `p4_10min.txt` after pressing `EN` about 8 readings after the previous boot printed `BOOT seq starts after 9300`, I saw the run of 8 sequence numbers (`9301–9308`) appear twice—with `18 mA` on line 401 and `0 mA` on line 433. The boot line printed right around the restart was `BOOT seq starts after 9300`, and the earlier `BOOT seq starts after` line before the repeat also printed `9300`.
+
+**Hypotheses** None formed about the cause before reading the file.
+
+**Falsification**
+- Not one line printed twice: the currents differ (`18 mA` on line 401 vs `0 mA` on line 433).
+- Not a file appended twice: scanning `p4_10min.txt` through `9301–9308` and forward through `9309–9882` showed only `9301–9308` repeats, matching `SENT 581 + BUFFERED 9 = 590` lines vs `582` unique sequence numbers (`590 - 582 = 8`).
+
+**Localisation** Inspected boot initialization (`loadSeq()`, `seq = (saved == 0) ? 0 : saved + SEQ_SAVE_EVERY; lastSavedSeq = seq;`) and the `saveSeq()` call site (`if (seq - lastSavedSeq >= SEQ_SAVE_EVERY) saveSeq(seq);`) in the gateway sketch, along with the boot lines before and after the repeat in `p4_10min.txt`.
+
+**Root cause** After boot, `lastSavedSeq` is set to `saved + 10` (`9300`), not to the value actually on flash (`9290`). The save condition `seq - lastSavedSeq >= 10` therefore doesn’t fire until `seq` reaches `9310`. A reset before that finds flash still holding `9290`, computes `9300` again, and replays `9301–9308`. The first boot printed `9300`, the run reached `9308`, and the second boot printed `9300` again. (Note: the 2026-10-27 skip is consistent with, not verified by, the same logic for a reset after a save; delivery of the first copies of `9301–9308` to the broker is unverified.)
+
+**Fix** Not fixed. The firmware is untouched. Decision on 2027-01-10.
+
+**Cost** 50min
+
+**Prevention** Checkpoint ahead, not behind: write the boot value to flash immediately after the `+10` jump, so flash and `lastSavedSeq` agree from the first reading. Beyond that, whenever a variable mirrors persistent state, set it from what was actually stored and not from a computed value.
