@@ -37,3 +37,6 @@
 2026-12-10 - P3 cold whiteboard retry: not passed. Gaps were the flush rule (flipped again), qLogger full-behaviour, and the numbers. Flush rule re-explained and typed check correct. Retry 2026-12-12 on a fresh page.
 2026-12-10 - Bug journal 008 (seq restart) written: root cause confirmed from the sketch (lastSavedSeq initialised from the jumped value, not the stored one). Open: Cost, Symptom correction, 004/005 cleanup. Fix decision 2027-01-10.
 2026-12-10 - Bug journal 008 (seq restart) closed except Cost. P3 whiteboard not passed; retry 2026-12-12. 004/005 cleanup deferred, no date. Fix decision for the seq bug 2027-01-10.
+2026-12-10 - Bug journal 004, 005 and 008 cleaned up (placeholders removed, hypotheses reflect what was actually thought; Cost on 008 recorded as not recorded). Still open: entries for DI-to-DE short and loose A/B wire.
+2026-12-10 - Bug journal 009 written (stacked wiring faults: loose A/B and DI shorted to DE; Cost about 1 h plus an unmeasured 2 h guess). Journal items closed. Next: P3 retry 2026-12-12.
+2026-12-11 - Startup code piece 5, ideas 1-3 taught (linker script purpose; MEMORY block, top of RAM = 0x20020000; SECTIONS order, .isr_vector first). Typed checks correct. 45-minute cap waived once at his request. Not gated. Remaining: 2 teaching ideas, 1 handwritten gate, 2 hardware artifacts (about 5 h, estimate).

@@ -152,3 +152,25 @@ These do not get a root cause until they are measured.
 **Cost** 50min
 
 **Prevention** Checkpoint ahead, not behind: write the boot value to flash immediately after the `+10` jump, so flash and `lastSavedSeq` agree from the first reading. Beyond that, whenever a variable mirrors persistent state, set it from what was actually stored and not from a computed value.
+## 009 — Continuous TIMEOUT on the rebuilt rig: loose A/B wires and DI shorted to DE
+
+2026-12-08 to 2026-12-09 · Project 4, Modbus-MQTT gateway · RS-485 wiring
+
+**Symptom** PuTTY printed `TIMEOUT` continuously and no readings came through.
+
+**Hypotheses** I first suspected a problem with the broker or the connections.
+
+**Falsification**
+- Checked the broker: it was fine.
+- Restarted everything from the command line: same fault.
+- Tightened the loose A/B wires: `TIMEOUT` still appeared, so A/B was not the only cause.
+
+**Localisation** On 2026-12-09, I went back through the connections and found `DE` and `DI` shorted together, with `DE` and `RE` not tied.
+
+**Root cause** Two stacked faults: loose A/B wires, and `DI` wired to `DE` instead of `DE` tied to `RE`.
+
+**Fix** Tightened A/B. Tied `DE` and `RE` together on GPIO4 and moved `DI` to GPIO27.
+
+**Prevention** Continuity-check every wire before first power-up. TIMEOUT is a Modbus/RS-485 symptom (no reply came back over the bus), so check A/B, DE/RE and DI before touching the broker, which sits further down the chain. After fixing one fault, expect a second one: a symptom that doesn’t change after a fix means another cause is still there.
+
+**Cost** About 1 h on 2026-12-09 (wall-clock). 2026-12-08: about 2 h, a guess, not measured.
