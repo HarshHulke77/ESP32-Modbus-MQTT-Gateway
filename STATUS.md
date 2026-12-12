@@ -40,3 +40,4 @@
 2026-12-10 - Bug journal 004, 005 and 008 cleaned up (placeholders removed, hypotheses reflect what was actually thought; Cost on 008 recorded as not recorded). Still open: entries for DI-to-DE short and loose A/B wire.
 2026-12-10 - Bug journal 009 written (stacked wiring faults: loose A/B and DI shorted to DE; Cost about 1 h plus an unmeasured 2 h guess). Journal items closed. Next: P3 retry 2026-12-12.
 2026-12-11 - Startup code piece 5, ideas 1-3 taught (linker script purpose; MEMORY block, top of RAM = 0x20020000; SECTIONS order, .isr_vector first). Typed checks correct. 45-minute cap waived once at his request. Not gated. Remaining: 2 teaching ideas, 1 handwritten gate, 2 hardware artifacts (about 5 h, estimate).
+2026-12-12: P3 retry improved, not passed (retry 12-14). Piece 5 ideas 4 and 5 taught, typed checks correct, gate 12-15. Revision notes made. Open: P3 gate, piece 5 gate, LED Reset_Handler, own linker script.
