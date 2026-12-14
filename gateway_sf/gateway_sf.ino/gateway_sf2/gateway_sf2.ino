@@ -2,9 +2,9 @@
 #include <MQTT.h>
 #include <LittleFS.h>
 
-const char* WIFI_SSID = "YOUR_USERNAME";
-const char* WIFI_PASS = "YOUR_PASSWORD";
-const char* BROKER_IP = "10.248.26.27";
+const char* WIFI_SSID = "YOURWIFIHOST";
+const char* WIFI_PASS = "YOURWIFIPASSWORD";
+const char* BROKER_IP = "10.175.115.27";
 const char* TOPIC     = "gateway/p4/current";
 
 #define RO_PIN    26
