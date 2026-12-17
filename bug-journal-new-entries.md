@@ -174,3 +174,35 @@ These do not get a root cause until they are measured.
 **Prevention** Continuity-check every wire before first power-up. TIMEOUT is a Modbus/RS-485 symptom (no reply came back over the bus), so check A/B, DE/RE and DI before touching the broker, which sits further down the chain. After fixing one fault, expect a second one: a symptom that doesn’t change after a fix means another cause is still there.
 
 **Cost** About 1 h on 2026-12-09 (wall-clock). 2026-12-08: about 2 h, a guess, not measured.
+
+## 010 — MQTT connect fails: broker IP in firmware did not match the laptop's IP
+2026-12-14 · Project 4, ESP32 Modbus RTU to MQTT gateway · MQTT broker address (firmware config)
+
+**Symptom**          MQTT failed to connect with lastError=-3. Serial monitor showed BUFFERED
+                 from about seq 10581 to at least seq 11137, dropped=0. Exact duration and
+                 what the dashboard showed: not recorded.
+
+**Hypotheses**       (1 and 2 reconstructed, not recorded at the time)
+                 1. Hotspot 1-device limit. I stated this as a theory before checking.
+                    Setting was 4, so ruled out.
+                 2. Hotspot band. It was set to 5 GHz; switching to 2.4 GHz fixed the WiFi
+                    connection, but MQTT still failed.
+                 3. I assumed the laptop's IP would not change and kept the old broker IP
+                    in the code.
+
+**Falsification**    Ran ipconfig on the laptop and compared its IPv4 with BROKER_IP in the sketch.
+
+**Localisation**     The sketch said 10.248.26.27; the laptop's IPv4 on the hotspot was 10.175.115.27.
+
+**Root cause**       BROKER_IP hardcoded in firmware (10.248.26.27) did not match the laptop's
+                 actual address (10.175.115.27). The hotspot assigns the address, so it changes.
+
+**Fix**              Set BROKER_IP = "10.175.115.27" and re-flashed. MQTT connected, SENT 11310-11320
+                 with PUBACKs seen on the broker.
+
+**Not observed**     The re-flash is a reset. What happened to the buffered readings afterwards
+                 was not seen (FLUSHED prints a count, not seq numbers).
+
+**Cost**             About 2 h (rough estimate, not logged).
+
+**Prevention**       Before every test, run ipconfig and compare the laptop's IPv4 with BROKER_IP.
