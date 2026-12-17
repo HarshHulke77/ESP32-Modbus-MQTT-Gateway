@@ -178,9 +178,7 @@ These do not get a root cause until they are measured.
 ## 010 — MQTT connect fails: broker IP in firmware did not match the laptop's IP
 2026-12-14 · Project 4, ESP32 Modbus RTU to MQTT gateway · MQTT broker address (firmware config)
 
-**Symptom**          MQTT failed to connect with lastError=-3. Serial monitor showed BUFFERED
-                 from about seq 10581 to at least seq 11137, dropped=0. Exact duration and
-                 what the dashboard showed: not recorded.
+**Symptom** MQTT failed to connect with lastError=-3. Serial monitor showed BUFFERED from about seq 10581 to at least seq 11137, dropped=0. Exact duration and what the dashboard showed: not recorded.
 
 **Hypotheses**       (1 and 2 reconstructed, not recorded at the time)
                  1. Hotspot 1-device limit. I stated this as a theory before checking.
@@ -206,3 +204,37 @@ These do not get a root cause until they are measured.
 **Cost**             About 2 h (rough estimate, not logged).
 
 **Prevention**       Before every test, run ipconfig and compare the laptop's IPv4 with BROKER_IP.
+
+## 011 — Expressions "Multiple errors reported / No symbol a": target running, and globals discarded by the linker
+2026-12-16 · STM32 LED work (nucleo_blink_vendor, Nucleo-F411RE) · STM32CubeIDE debugger, linker (--gc-sections)
+
+**Symptom**          Adding a and b in Expressions gave "Multiple errors reported" ("No symbol a").
+                 Breakpoints on Reset_Handler and main did not clear it. Memory view showed 00000000.
+                 Reconstructed from the screenshot: the target was running, not halted at main()
+                 as I believed.
+
+**Hypotheses**       1. Code not uploaded, cleaned, built or debugged properly.
+                 2. Execution/breakpoint problem (set breakpoints on Reset_Handler and main).
+                 3. Values not reaching memory (memory view showed 00000000).
+                 4. Linker discard.
+
+**Falsification**    1. Clean rebuild and debug again: no build errors, same Expressions error,
+                    so not a bad build or upload.
+                 2. Breakpoints did not clear the error (why beyond the running target: not recorded).
+                 3. 00000000 did not prove values were missing from memory (exact check: not recorded).
+                 4. Map file confirmed a and b were in the discarded sections.
+
+**Localisation**     Map file: both a and b discarded. The earlier 0x20000000 reading was void
+                 because a lives there and was not in the binary (from session record).
+
+**Root cause**       Nothing in main() referenced a and b, so the linker's garbage collection
+                 (--gc-sections) discarded them. Separately, the target was running, not halted.
+
+**Fix**              Added volatile int ra = a; volatile int rb = b; inside main(). Clean, rebuild,
+                 debug: the map then listed both, and Expressions showed a = 5, b = 0.
+
+**Cost**             About 2 h wall-clock, includes LED steps 5-6 (11:20-12:05, 19:45-20:56).
+
+**Prevention**       When a symbol is missing from Expressions, check the map file first, then
+                 whether the target is halted. Keep test globals referenced from code (volatile
+                 read) so --gc-sections cannot drop them.
