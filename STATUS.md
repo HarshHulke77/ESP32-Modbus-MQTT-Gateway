@@ -49,3 +49,5 @@
 2026-12-17 - P3 handwritten page not passed (queue-4 and 97 s runs mixed up; "0 drops" claimed for power cuts; RTC in hardware list). Short retest 2026-12-19. Own linker script MEMORY, _estack and SECTIONS typed (not built; typed answers are practice, not gates). Bug journal 010 (IP mismatch) written. Emails sent: 0. LinkedIn request sent to Umesh Singh. Waivers: order rule (third), time-box overrun.
 2026-12-17 - Open: piece 5 handwritten gate 2026-12-18; P3 and piece 5 notes docs after it; journal 011 (linker discard); next email window 2026-12-22, 10:00 IST.
 2026-12-17 - Bug journal 011 (linker discard, running target) written. Open: piece 5 handwritten gate 2026-12-18; P3 and piece 5 notes docs after it; P3 short retest 2026-12-19; next email window 2026-12-22, 10:00 IST.
+2026-12-18 - Piece 5 handwritten gate passed, status 🔵. Open: own linker script build and debugger check, P3 retest 2026-12-19, DRC by 2026-12-20.
+2026-12-18 - Piece 5 gate passed (🔵). KiCad DRC baseline: outline drawn (78.74 × 60.96 mm, provisional), 13 unconnected, 0 parity errors. Megabytes quote about ₹2,786 for 5 boards. Quote emails go out by 2026-12-20.
