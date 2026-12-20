@@ -2,7 +2,7 @@
 
 P4: Modbus RTU master gateway on ESP32 + MAX485. Polls a Modbus RTU slave over RS-485 and publishes each reading to an MQTT broker at QoS 1. If the broker or WiFi is unreachable, readings are buffered in flash and sent in order on reconnect.
 
-Status (2026-12-19): firmware and fault tests done (2026-10-28); bench rig rebuilt and re-tested 2026-12-09 (logged 10-minute run below). Custom PCB: RS-485 schematic, part placement and a provisional board outline done in KiCad (KiCad project and 1:1 print PDF in `hardware/`); DRC baseline run with 0 violations, 13 unconnected (nothing routed yet); routed in KiCad, DRC clean against JLCPCB’s published 2-layer rules, Gerbers exported; not fabricated. See `STATUS.md` for the session log and `docs/bench-log.md` for problems hit and fixes.
+Status (2026-12-20): firmware and fault tests done (2026-10-28); bench rig rebuilt and re-tested 2026-12-09 (logged 10-minute run below). Custom PCB: 2-layer RS-485 board (about 79 x 61 mm) designed and routed in KiCad, DRC clean against JLCPCB's published 2-layer rules, Gerbers exported; not fabricated. KiCad project, 1:1 print PDF and Gerber zip are in hardware/. See STATUS.md for the session log and docs/bench-log.md for problems hit and fixes.
 
 ## Architecture
 
