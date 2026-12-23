@@ -53,7 +53,9 @@
 2026-12-18 - Piece 5 gate passed (🔵). KiCad DRC baseline: outline drawn (78.74 × 60.96 mm, provisional), 13 unconnected, 0 parity errors. Megabytes quote about ₹2,786 for 5 boards. Quote emails go out by 2026-12-20.
 2026-12-18 - P2 added to LinkedIn (wording checked). P4 "in order / no duplicate" claims removed from LinkedIn About, project text and resume. Piece 5 passed (🔵). DRC baseline done, outline provisional (78.74 × 60.96 mm), PCB quote emails sent. Open: P3 retest 2026-12-19, the four remaining resume lines by 2026-12-20, application batch 2026-12-22 10:00 IST.
 2026-12-19: Own linker script built, debugger-checked and pushed (06140ed), so piece 5 is 🟢. Resume updated. Open for 2026-12-20: the P3 retest, the RTOS Skills line (plus hardware timers and direct register access), the remaining resume lines and the Word page-fit check. The application batch is Tuesday 2026-12-22, 10:00 IST.
-2026-12-21:
-
-Closed: six internship emails sent, résumé v4 with three unverified claims cut, P2 and P3 RTOS answers verified (same session), WSL2 installed, Linux file tree piece done.
+2026-12-21:Closed: six internship emails sent, résumé v4 with three unverified claims cut, P2 and P3 RTOS answers verified (same session), WSL2 installed, Linux file tree piece done.
 Open: the RTOS cold recall is due 2026-12-22 (three questions, from memory). The hardware timers and register-access code is still unfound. Follow-ups to any silent firm go out on 2026-12-28. The file tree piece also needs a cold re-check.
+2026-12-22: RTOS cold recall passed with one wording fix (re-gate 2026-12-29). mkdir, cp, mv, rm, >, >> and cat done, not yet cold-checked. Open: file tree cold check, and what g_dataMutex guards in your P2 code.
+2026-12-22: RTOS cold recall passed (re-gate 2026-12-29). Linux file commands, > / >>, cat and permissions done in practice, not yet cold-checked. Open: file tree cold check, and what g_dataMutex guards in P2.
+2026-12-23: yesterday's Linux recall passed (typed); grep, -i, | and | with > practised. Open: cold check of today's commands, > vs >> once more after the log.txt overwrite.
+2026-12-23: yesterday's Linux recall passed (typed); grep, -i, pipe, nano and gcc compile-and-run practised. Not yet cold-checked.
