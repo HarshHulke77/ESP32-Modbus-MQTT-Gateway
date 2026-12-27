@@ -59,3 +59,4 @@ Open: the RTOS cold recall is due 2026-12-22 (three questions, from memory). The
 2026-12-22: RTOS cold recall passed (re-gate 2026-12-29). Linux file commands, > / >>, cat and permissions done in practice, not yet cold-checked. Open: file tree cold check, and what g_dataMutex guards in P2.
 2026-12-23: yesterday's Linux recall passed (typed); grep, -i, | and | with > practised. Open: cold check of today's commands, > vs >> once more after the log.txt overwrite.
 2026-12-23: yesterday's Linux recall passed (typed); grep, -i, pipe, nano and gcc compile-and-run practised. Not yet cold-checked.
+2026-12-27: Linux recall redone after re-teaching (practice only). Piece 5 re-gate not passed, errors corrected. Open: Linux cold check, piece 5 retake on a fresh sheet (suggested 2026-12-29), cross-compiling and the Buildroot image.
