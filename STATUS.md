@@ -63,3 +63,5 @@ Open: the RTOS cold recall is due 2026-12-22 (three questions, from memory). The
 - Mon 12/28/2026 2026-12-28 - Linux recall passed (typed); cross-compiling practised; first Buildroot image booted in QEMU. Open: your app in the image, README, one bug with numbers, boot-flow whiteboard, cold check of today's work, handwritten piece 5 retake, five drafts to send 2026-12-29.
 
 - Tue 12/29/2026 data logger bullet removed from the resume, 5 emails scheduled, startup pieces 1-2 and the Linux check answered (typed). Open: start myapp at boot (next step is creating S99myapp), confirm the emails in Sent, check the 
+
+- Fri 01/01/2027 2027-01-01: reminder sent to Electus and 5 emails confirmed sent; interview time and mock still open.
