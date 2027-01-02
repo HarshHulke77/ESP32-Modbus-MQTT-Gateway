@@ -67,3 +67,5 @@ Open: the RTOS cold recall is due 2026-12-22 (three questions, from memory). The
 - Fri 01/01/2027 2027-01-01: reminder sent to Electus and 5 emails confirmed sent; interview time and mock still open.
 
 - Sat 01/02/2027 2027-01-02, app starts at boot in QEMU; open: Git commit, README, one bug with numbers, boot-flow whiteboard.
+
+- Sat 01/02/2027 2027-01-02, app starts at boot, code and README pushed, SSG replied; open: Electus confirmation, mock, Modbus notes, bug write-up, boot flow.
